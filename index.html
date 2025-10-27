@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cat Fact</title>
+</head>
+<body>
+  <button onclick="apicall()">Get Cat Fact</button>
+  <p id="finalfact"></p>
+
+  <script>
+    async function apicall() {
+      try {
+        // GET request
+        let result = await fetch("https://meowfacts.herokuapp.com/");
+        let finalresult = await result.json();
+        let ultimateresult = finalresult.data[0];
+        document.getElementById('finalfact').innerText = ultimateresult;
+      } catch (error) {
+        console.error("Error fetching cat fact:", error);
+      }
+    }
+  </script>
+</body>
+</html>
